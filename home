@@ -1102,7 +1102,7 @@
               </div>
 
               <div class="text-[12px] font-display italic text-ivory/75">
-                Co-leading Sacred Pause gatherings across Costa Rica since 2025.
+                Co-leading Sacred Pause gatherings across Costa Rica since .
               </div>
             </div>
           `,
@@ -1132,7 +1132,7 @@
               <div class="relative flex-1 my-5 grid grid-cols-1 sm:grid-cols-[155px_1fr] gap-6 sm:gap-8 overflow-hidden">
                 <!-- Left Vertical Timeline -->
                 <aside class="flex sm:flex-col justify-between sm:justify-center gap-4 sm:gap-8 border-b sm:border-b-0 sm:border-l border-ivory/25 pb-3 sm:pb-0 sm:pl-5 shrink-0">
-                  <button type="button" data-timeline-year="2025" class="timeline-node text-left transition-opacity cursor-pointer opacity-100">
+                  <button type="button" data-timeline-year="" class="timeline-node text-left transition-opacity cursor-pointer opacity-100">
                     <span class="block font-serif text-[16px] text-ivory">2025</span>
                     <span class="block font-display italic text-[13px] text-ochre">Las Catalinas</span>
                   </button>
@@ -1163,17 +1163,11 @@
 
                     <blockquote class="cloud-quote-item text-left max-w-md space-y-1">
                       <p class="font-serif text-[16px] leading-[1.6] text-ivory quote-balanced">
-                        &ldquo;Every morning felt unhurried and deeply intentional. Morgan and Dani create pure magic.&rdquo;
+                        &ldquo;From start to finish this yoga retreat was perfection. The perfect amount of yoga, fun and relaxation. Can't wait to join Dani and MJ on a future retreat.&rdquo;
                       </p>
-                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Claire T.</footer>
+                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Brianna F.</footer>
                     </blockquote>
 
-                    <blockquote class="cloud-quote-item text-left max-w-md space-y-1">
-                      <p class="font-serif text-[16px] leading-[1.6] text-ivory quote-balanced">
-                        &ldquo;A rare balance of thoughtful movement, ocean air, and genuine rest without any pressure.&rdquo;
-                      </p>
-                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Elena R.</footer>
-                    </blockquote>
                   </div>
 
                   <!-- 2026 Block -->
@@ -1182,16 +1176,47 @@
 
                     <blockquote class="cloud-quote-item text-left max-w-md space-y-1">
                       <p class="font-serif text-[16px] leading-[1.6] text-ivory quote-balanced">
-                        &ldquo;Practicing in the jungle canopy while listening to the Pacific changed how I carry stillness home.&rdquo;
+                        &ldquo;A perfect retreat and vacation for anyone and everyone who needs to take a pause in their life for themselves or honestly if you are looking to split up a beach vacation with yoga! Ideal blend of vinyasa and restorative yoga. Thank you Dani and MJ! Namaste&rdquo;
                       </p>
-                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Sophie K.</footer>
+                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Jess R.</footer>
                     </blockquote>
 
                     <blockquote class="cloud-quote-item text-left max-w-md space-y-1">
                       <p class="font-serif text-[16px] leading-[1.6] text-ivory quote-balanced">
-                        &ldquo;Strangers on day one, lifelong friends by day seven. Every detail felt quiet and effortless.&rdquo;
+                        &ldquo;An absolute Haven for both body and mind truly a 10/10 experience
+Every day began with a energizing flow and closed with a grounding, restorative session.
+Both instructors are amazing, an ideal balance- Dani brings this positive energy that gently pushes you to want to be that much stronger, resilient, a better version of you.
+MJ has this gentleness about her, patient and kind. She eases you into a much needed deep relaxation.
+Surrounded by lush green jungle, the vibe was warm, inclusive, and deeply communal.
+Sharing a clean luxurious space with these amazing women, turned a solo trip into a room full of friends.
+Every meal was thoughtfully prepared, fresh, Flavorful, and nourishing. From the moment you arrive to the small touches like walks on the beach and surf lessons, every single detail was handled with care.
+I left feeling deeply cared for, mentally clear, and inspired to bring this back into my daily routine. If you have thought about booking a retreat like this, consider this your sign to just do it!!&rdquo;
                       </p>
-                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Maya L.</footer>
+                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Tina F.</footer>
+                    </blockquote>
+
+ <blockquote class="cloud-quote-item text-left max-w-md space-y-1">
+                      <p class="font-serif text-[16px] leading-[1.6] text-ivory quote-balanced">
+                        &ldquo;Leave everything at the door and let these two amazing ladies lead you through a week full of relaxation, yoga, meditation and FUN! Beautiful accommodations, delicious food and options to add on spa treatments or surf lessons. Come home feeling refreshed and renewed. 10/10&rdquo;
+                      </p>
+                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Lindsey S.</footer>
+                    </blockquote>
+
+<blockquote class="cloud-quote-item text-left max-w-md space-y-1">
+                      <p class="font-serif text-[16px] leading-[1.6] text-ivory quote-balanced">
+                        &ldquo;I can't say enough wonderful things about Sacred Pause! This week in Nosara was truly such a special experience, and exactly the opportunity to slow down, reconnect with myself, and step away from the busyness of everyday life that I needed.
+
+Dani and MJ created such a beautiful, welcoming environment, with the perfect combination of yoga, reflection, connection, and community. From the morning vinyasa classes to the afternoon restorative practices, every part of the experience felt thoughtful and intentional.
+
+I came away feeling so grateful for the incredible women I met, the conversations we shared, and the space to simply be. NALU was a gorgeous setting, and Nosara made the whole experience even more magical.
+
+So grateful for this week and would absolutely recommend Sacred Pause to anyone looking for a meaningful reset! 
+
+What an incredible experience. Perfect amount of yoga, delicious food, and fun in the sun and surf. Accommodations were beautiful and conveniently located.
+
+If you’re looking for a week to dedicate to yourself this is it!&rdquo;
+                      </p>
+                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Anna P.</footer>
                     </blockquote>
                   </div>
 
