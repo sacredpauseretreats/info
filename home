@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sacred Pause — Yoga Retreats</title>
+
+  <!-- Editorial Luxury Menu Serif Fonts (Cormorant Garamond & EB Garamond) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FFFFFF',
+            ink: '#1B1A18',
+            indigoBrand: '#485378',
+            ivory: '#F5F2EC',
+            ochre: '#C8A962',
+          },
+          fontFamily: {
+            serif: ['"EB Garamond"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cormorant Garamond"', '"EB Garamond"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --paper-bg: #FFFFFF;
+      --ink-dark: #1B1A18;
+      --indigo-brand: #485378;
+      --ivory-text: #F5F2EC;
+      --ochre-accent: #C9A964;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--paper-bg);
+      color: var(--ink-dark);
+      font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Neutral Fine-Art Paper Grain Texture Overlay (Zero Warm/Yellow Cast) */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.022;
+      filter: grayscale(100%);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Interactive Watercolor / Ink-in-Water Canvas */
+    #watercolor-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ------------------------------------------------------------
+       SINGLE-LINE YOGA INTRO LOADER OVERLAY
+    ------------------------------------------------------------ */
+    #yoga-loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: all;
+      transition: opacity 0.9s var(--ease-editorial);
+    }
+
+    #yoga-loader-overlay.is-fading {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #yoga-loader-canvas {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+    }
+
+    /* Menu entrance fade-in synced with unraveling exit */
+    #app-canvas {
+      opacity: 0;
+      transition: opacity 1.15s var(--ease-editorial);
+    }
+
+    #app-canvas.is-entered {
+      opacity: 1;
+    }
+
+    /* Custom Scrollbar for inner card scrolling on smaller viewports */
+    .card-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .card-scroll::-webkit-scrollbar-track {
+      background: rgba(27, 26, 24, 0.15);
+    }
+    .card-scroll::-webkit-scrollbar-thumb {
+      background: rgba(245, 242, 236, 0.35);
+      border-radius: 9999px;
+    }
+
+    /* ------------------------------------------------------------
+       LEFT-HAND LUXURY DINNER MENU NAVIGATION
+    ------------------------------------------------------------ */
+    .menu-item {
+      position: relative;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: var(--ink-dark);
+      transition:
+        opacity 0.45s var(--ease-editorial),
+        transform 0.45s var(--ease-editorial);
+    }
+
+    .menu-item:focus-visible {
+      outline: 1px solid rgba(27, 26, 24, 0.4);
+      outline-offset: 6px;
+    }
+
+    /* When any item is selected, dim unselected items cleanly */
+    .menu-list.has-selection .menu-item:not(.is-active) {
+      opacity: 0.36;
+    }
+
+    .menu-list.has-selection .menu-item:not(.is-active):hover {
+      opacity: 0.72;
+    }
+
+    .menu-item.is-active {
+      opacity: 1;
+    }
+
+    .menu-title {
+      display: block;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+      letter-spacing: 0.045em;
+      line-height: 1.25;
+      color: var(--ink-dark);
+    }
+
+    .menu-subtitle {
+      display: block;
+      margin-left: 0.5rem;
+      margin-top: 0.1rem;
+      font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(0.84rem, 1vw, 0.94rem);
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      color: rgba(27, 26, 24, 0.86);
+      transition: transform 0.45s var(--ease-editorial);
+    }
+
+    .menu-item:hover .menu-subtitle,
+    .menu-item.is-active .menu-subtitle {
+      transform: translateX(3px);
+    }
+
+    /* ------------------------------------------------------------
+       PURE FULL FADE-IN REVEAL (~1.5s DURATION)
+       Uniform, tranquil opacity fade-in with zero directional mask,
+       horizontal movement, or bright white band.
+    ------------------------------------------------------------ */
+    .showcase-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border: 1.5px solid #1B1A18;
+      background-color: #090909;
+      opacity: 0;
+      box-shadow: 0 24px 60px -26px rgba(9, 9, 9, 0.36);
+      transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .showcase-frame.is-revealed {
+      opacity: 1;
+    }
+
+    /* Background Image */
+    .phase-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Atmospheric Scrim & Editorial Typography */
+    .phase-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .phase-content {
+      position: relative;
+      z-index: 15;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Past Retreats Cloud Quote Gentle Rise */
+    .cloud-quote-item {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: cloudDriftIn 0.65s var(--ease-editorial) forwards;
+    }
+
+    @keyframes cloudDriftIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .quote-balanced {
+      text-wrap: balance;
+    }
+
+    /* Subtle Link Underline */
+    .editorial-link {
+      position: relative;
+      display: inline-block;
+    }
+    .editorial-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      opacity: 0.45;
+      transition: opacity 0.3s ease;
+    }
+    .editorial-link:hover::after {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-ink/15 selection:text-ink">
+
+  <!-- 0. Single-Line Yoga Intro Loading Screen -->
+  <div id="yoga-loader-overlay" aria-hidden="true">
+    <canvas id="yoga-loader-canvas"></canvas>
+  </div>
+
+  <!-- 1. Interactive Four-Quadrant Watercolor / Ink-in-Water Canvas -->
+  <canvas id="watercolor-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Fine Paper Grain Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       MAIN LUXURY DINNER MENU LAYOUT
+       - Desktop: Exact left-aligned brand mark + vertically centered menu (~6% left)
+         and framed right-center showcase container (~24% left to ~92% right)
+       - Mobile/Tablet: Graceful stacked header + compact menu above framed card
+  ====================================================================== -->
+  <div id="app-canvas" class="relative z-10 min-h-screen w-full flex flex-col lg:block px-6 sm:px-10 lg:px-0 py-8 lg:py-0">
+
+    <!-- Top-Left Brand Mark ("Sacred Pause" in muted slate-indigo #485378) -->
+    <header class="lg:fixed lg:top-[7%] lg:left-[6%] z-30 mb-6 lg:mb-0">
+      <button
+        id="brand-reset-btn"
+        type="button"
+        class="text-left font-serif font-normal text-[18px] sm:text-[19px] tracking-[0.06em] text-indigoBrand hover:opacity-80 transition-opacity cursor-pointer focus:outline-none"
+        title="Return to clean menu canvas"
+      >
+        Sacred Pause
+      </button>
+    </header>
+
+    <!-- Left-Hand Vertical Navigation Menu (Styled like a Luxury Dinner Menu) -->
+    <nav
+      aria-label="Sacred Pause Retreat Menu"
+      class="lg:fixed lg:left-[6%] lg:top-1/2 lg:-translate-y-1/2 z-30 mb-8 lg:mb-0"
+    >
+      <ul id="menu-list" class="menu-list grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-col gap-x-6 gap-y-4 lg:gap-y-5">
+        <li>
+          <button type="button" class="menu-item" data-section="next-up">
+            <span class="menu-title">Next Up</span>
+            <span class="menu-subtitle">Nosara 2027</span>
+          </button>
+        </li>
+
+        <li>
+          <button type="button" class="menu-item" data-section="teachers">
+            <span class="menu-title">Our Teachers</span>
+            <span class="menu-subtitle">Meet Dani &amp; MJ</span>
+          </button>
+        </li>
+
+        <li>
+          <button type="button" class="menu-item" data-section="past">
+            <span class="menu-title">Past Retreats</span>
+            <span class="menu-subtitle">Learn more</span>
+          </button>
+        </li>
+
+        <li>
+          <button type="button" class="menu-item" data-section="join">
+            <span class="menu-title">Join Us</span>
+            <span class="menu-subtitle">Get in touch</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Right-Center Framed Showcase Container (Echoing popup.jpg proportions: ~24% left to ~92% right) -->
+    <main
+      id="showcase-stage"
+      class="w-full lg:fixed lg:left-[24%] lg:right-[8%] lg:top-1/2 lg:-translate-y-1/2 lg:w-auto lg:h-[74vh] lg:min-h-[510px] lg:max-h-[700px] min-h-[500px] z-20 pointer-events-none"
+    >
+      <div id="showcase-mount" class="w-full h-full"></div>
+    </main>
+
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT:
+       1. Interactive Cursor-Reactive Ink-in-Water Watercolor Glow (4 Quadrants)
+       2. Three-Phase Card Reveal Engine (Image -> Border Trace -> Scrim & Text)
+       3. Rich Section Renderers ("Next Up", "Our Teachers", "Past Retreats", "Join Us")
+  ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* -------------------------------------------------------------------
+         0. SINGLE-LINE YOGA INTRO LOADER
+         - Minimalist, continuous one-line ink drawing (~1.35px) of a
+           woman flowing smoothly across 3 simplified yoga silhouettes:
+             1) Standing Crescent Side Bend (overhead clasped hands)
+             2) Extended Triangle Pose (Trikonasana)
+             3) Tree Pose (Vrksasana)
+         - Pauses serenely in each pose, then morphs cleanly into the
+           Sacred Pause symbol (two vertical pause bars connected by a
+           continuous subtle loop) before fading into the luxury menu.
+      ------------------------------------------------------------------- */
+      const loaderOverlay = document.getElementById('yoga-loader-overlay');
+      const loaderCanvas = document.getElementById('yoga-loader-canvas');
+      const appCanvas = document.getElementById('app-canvas');
+      const lCtx = loaderCanvas.getContext('2d');
+
+      function resizeLoaderCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        loaderCanvas.width = window.innerWidth * dpr;
+        loaderCanvas.height = window.innerHeight * dpr;
+        lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeLoaderCanvas();
+      window.addEventListener('resize', resizeLoaderCanvas);
+
+      // Resample any polyline to an exact fixed vertex count (200 points) for fluid morphing
+      function resamplePolyline(rawPts, targetCount = 200) {
+        const segLengths = [0];
+        let totalLen = 0;
+        for (let i = 1; i < rawPts.length; i++) {
+          const dx = rawPts[i][0] - rawPts[i - 1][0];
+          const dy = rawPts[i][1] - rawPts[i - 1][1];
+          totalLen += Math.hypot(dx, dy);
+          segLengths.push(totalLen);
+        }
+
+        const out = [];
+        let segIdx = 0;
+        for (let i = 0; i < targetCount; i++) {
+          const targetDist = (i / (targetCount - 1)) * totalLen;
+          while (segIdx < segLengths.length - 2 && segLengths[segIdx + 1] < targetDist) {
+            segIdx++;
+          }
+          const d0 = segLengths[segIdx];
+          const d1 = segLengths[segIdx + 1];
+          const t = d1 > d0 ? (targetDist - d0) / (d1 - d0) : 0;
+          out.push([
+            rawPts[segIdx][0] + (rawPts[segIdx + 1][0] - rawPts[segIdx][0]) * t,
+            rawPts[segIdx][1] + (rawPts[segIdx + 1][1] - rawPts[segIdx][1]) * t,
+          ]);
+        }
+        return out;
+      }
+
+      // Build a clean, minimalist single-line yoga silhouette (no extra inner torso clutter)
+      function buildMinimalPose(rig) {
+        const pts = [];
+
+        function line(p0, p1, steps = 8) {
+          for (let i = 1; i <= steps; i++) {
+            const t = i / steps;
+            pts.push([p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t]);
+          }
+        }
+
+        function quad(p0, p1, p2, steps = 14) {
+          for (let i = 1; i <= steps; i++) {
+            const t = i / steps;
+            const mt = 1 - t;
+            pts.push([
+              mt * mt * p0[0] + 2 * mt * t * p1[0] + t * t * p2[0],
+              mt * mt * p0[1] + 2 * mt * t * p1[1] + t * t * p2[1],
+            ]);
+          }
+        }
+
+        function arc(cx, cy, rx, ry, a0, a1, steps = 14) {
+          for (let i = 1; i <= steps; i++) {
+            const t = i / steps;
+            const a = a0 + (a1 - a0) * t;
+            pts.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]);
+          }
+        }
+
+        // Start cleanly at the left foot (no ground line clutter)
+        pts.push(rig.lFoot);
+        quad(rig.lFoot, [rig.lFoot[0] + 0.01, 0.91], rig.lAnkle, 6);
+
+        // Continuous outer left leg & torso sweep up to left arm
+        quad(rig.lAnkle, rig.lKneeOuter, rig.lHip, 15);
+        quad(rig.lHip, rig.lWaist, rig.lShoulder, 13);
+
+        // Left arm up to hands, returning smoothly to neck
+        quad(rig.lShoulder, rig.lElbow, rig.lHand, 13);
+        quad(rig.lHand, rig.lElbowInner, rig.lNeck, 13);
+
+        // Minimalist continuous head + small bun loop
+        arc(rig.head[0], rig.head[1], 0.10, 0.12, Math.PI * 0.65, Math.PI * 1.48, 10);
+        arc(rig.bun[0], rig.bun[1], 0.042, 0.042, Math.PI * 0.95, -Math.PI * 0.85, 9);
+        arc(rig.head[0], rig.head[1], 0.10, 0.12, -Math.PI * 0.3, Math.PI * 0.4, 9);
+        quad([rig.head[0] + 0.045, rig.head[1] + 0.10], rig.rNeck, rig.rShoulder, 6);
+
+        // Right arm sweep
+        quad(rig.rShoulder, rig.rElbow, rig.rHand, 13);
+        quad(rig.rHand, rig.rElbowInner, rig.rUnderarm, 13);
+
+        // Right side of torso down to hip and right leg
+        quad(rig.rUnderarm, rig.rWaist, rig.rHip, 13);
+        quad(rig.rHip, rig.rKneeOuter, rig.rAnkle, 15);
+        quad(rig.rAnkle, [rig.rFoot[0] + 0.03, 0.91], rig.rFoot, 6);
+
+        return resamplePolyline(pts, 200);
+      }
+
+      // Pose 1: Minimalist Standing Crescent Side Bend (matching first attachment)
+      const poseCrescent = buildMinimalPose({
+        lFoot: [-0.05, 0.95],
+        lAnkle: [-0.04, 0.86],
+        lKneeOuter: [-0.09, 0.50],
+        lHip: [-0.11, 0.14],
+        lWaist: [-0.07, -0.06],
+        lShoulder: [-0.12, -0.33],
+        lElbow: [-0.32, -0.64],
+        lHand: [-0.34, -0.96],
+        lElbowInner: [-0.25, -0.64],
+        lNeck: [-0.05, -0.39],
+        head: [-0.03, -0.54],
+        bun: [-0.15, -0.59],
+        rNeck: [0.05, -0.38],
+        rShoulder: [0.12, -0.30],
+        rElbow: [-0.05, -0.69],
+        rHand: [-0.32, -0.96],
+        rElbowInner: [0.02, -0.66],
+        rUnderarm: [0.13, -0.22],
+        rWaist: [0.14, -0.02],
+        rHip: [0.14, 0.16],
+        rKneeOuter: [0.10, 0.50],
+        rAnkle: [0.04, 0.86],
+        rFoot: [0.05, 0.95],
+      });
+
+      // Pose 2: Minimalist Triangle Pose / Trikonasana (matching second attachment)
+      const poseTriangle = buildMinimalPose({
+        lFoot: [-0.54, 0.95],
+        lAnkle: [-0.50, 0.87],
+        lKneeOuter: [-0.35, 0.52],
+        lHip: [-0.12, 0.13],
+        lWaist: [0.05, 0.07],
+        lShoulder: [0.22, 0.05],
+        lElbow: [0.24, -0.37],
+        lHand: [0.25, -0.78],
+        lElbowInner: [0.30, -0.37],
+        lNeck: [0.31, 0.09],
+        head: [0.43, 0.13],
+        bun: [0.54, 0.15],
+        rNeck: [0.34, 0.20],
+        rShoulder: [0.32, 0.25],
+        rElbow: [0.34, 0.56],
+        rHand: [0.36, 0.86],
+        rElbowInner: [0.39, 0.56],
+        rUnderarm: [0.25, 0.25],
+        rWaist: [0.07, 0.23],
+        rHip: [-0.05, 0.23],
+        rKneeOuter: [0.19, 0.54],
+        rAnkle: [0.37, 0.87],
+        rFoot: [0.46, 0.95],
+      });
+
+      // Pose 3: Minimalist Tree Pose / Vrksasana
+      const poseTree = buildMinimalPose({
+        lFoot: [-0.02, 0.95],
+        lAnkle: [-0.02, 0.86],
+        lKneeOuter: [-0.04, 0.50],
+        lHip: [-0.09, 0.14],
+        lWaist: [-0.08, -0.06],
+        lShoulder: [-0.13, -0.32],
+        lElbow: [-0.26, -0.63],
+        lHand: [-0.01, -0.94],
+        lElbowInner: [-0.20, -0.63],
+        lNeck: [-0.05, -0.39],
+        head: [0.0, -0.54],
+        bun: [0.0, -0.68],
+        rNeck: [0.05, -0.39],
+        rShoulder: [0.13, -0.32],
+        rElbow: [0.26, -0.63],
+        rHand: [0.01, -0.94],
+        rElbowInner: [0.20, -0.63],
+        rUnderarm: [0.11, -0.24],
+        rWaist: [0.09, -0.06],
+        rHip: [0.11, 0.14],
+        rKneeOuter: [0.32, 0.42],
+        rAnkle: [0.03, 0.52],
+        rFoot: [0.02, 0.54],
+      });
+
+      // Final Symbol: Sacred Pause Sign (||) — two clean, unconnected vertical pause bars
+      // Left bar occupies indices [0..99], right bar occupies indices [100..199]
+      function buildPauseSymbol() {
+        const barW = 0.085;
+        const gap = 0.12;
+        const topY = -0.44;
+        const botY = 0.44;
+
+        function buildRectBar(x1, x2) {
+          const barPts = [[x1, botY]];
+          const stepsV = 26;
+          const stepsH = 12;
+          for (let i = 1; i <= stepsV; i++) {
+            barPts.push([x1, botY + (topY - botY) * (i / stepsV)]);
+          }
+          for (let i = 1; i <= stepsH; i++) {
+            barPts.push([x1 + (x2 - x1) * (i / stepsH), topY]);
+          }
+          for (let i = 1; i <= stepsV; i++) {
+            barPts.push([x2, topY + (botY - topY) * (i / stepsV)]);
+          }
+          for (let i = 1; i <= stepsH; i++) {
+            barPts.push([x2 + (x1 - x2) * (i / stepsH), botY]);
+          }
+          return resamplePolyline(barPts, 100);
+        }
+
+        const leftBar = buildRectBar(-gap - barW, -gap);
+        const rightBar = buildRectBar(gap, gap + barW);
+        return leftBar.concat(rightBar);
+      }
+
+      const posePauseSymbol = buildPauseSymbol();
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function interpolatePoses(pA, pB, t) {
+        const e = easeInOutCubic(Math.min(1, Math.max(0, t)));
+        const out = new Array(pA.length);
+        for (let i = 0; i < pA.length; i++) {
+          out[i] = [
+            pA[i][0] + (pB[i][0] - pA[i][0]) * e,
+            pA[i][1] + (pB[i][1] - pA[i][1]) * e,
+          ];
+        }
+        return out;
+      }
+
+      // Timeline cadence (~6.8s total):
+      // 0.00 - 0.55s : Gentle single-line draw-in into Pose 1 (Crescent)
+      // 0.55 - 1.35s : Pause in Pose 1
+      // 1.35 - 2.20s : Smooth morph Pose 1 -> Pose 2 (Triangle)
+      // 2.20 - 3.00s : Pause in Pose 2
+      // 3.00 - 3.85s : Smooth morph Pose 2 -> Pose 3 (Tree)
+      // 3.85 - 4.65s : Pause in Pose 3
+      // 4.65 - 5.65s : Smooth morph Pose 3 -> Sacred Pause Symbol (||)
+      // 5.65 - 6.80s : Hold Sacred Pause Symbol (||) serenely, then fade into menu
+      const introStartTime = performance.now();
+      let introCompleted = false;
+
+      function renderYogaIntro(now) {
+        if (introCompleted) return;
+
+        const elapsed = (now - introStartTime) / 1000;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        lCtx.clearRect(0, 0, vw, vh);
+
+        // Fairly small, delicate scale centered on the page
+        const figureScale = Math.min(vw, vh) * 0.145;
+        const cx = vw * 0.5;
+        const cy = vh * 0.5;
+
+        let activePts = poseCrescent;
+        let drawFraction = 1;
+        let symbolHoldProgress = 0;
+        let pauseMorphProgress = 0;
+
+        if (elapsed < 0.55) {
+          activePts = poseCrescent;
+          drawFraction = easeInOutCubic(elapsed / 0.55);
+        } else if (elapsed < 1.35) {
+          activePts = poseCrescent;
+        } else if (elapsed < 2.20) {
+          activePts = interpolatePoses(poseCrescent, poseTriangle, (elapsed - 1.35) / 0.85);
+        } else if (elapsed < 3.00) {
+          activePts = poseTriangle;
+        } else if (elapsed < 3.85) {
+          activePts = interpolatePoses(poseTriangle, poseTree, (elapsed - 3.00) / 0.85);
+        } else if (elapsed < 4.65) {
+          activePts = poseTree;
+        } else if (elapsed < 5.65) {
+          pauseMorphProgress = Math.min(1, (elapsed - 4.65) / 1.0);
+          activePts = interpolatePoses(poseTree, posePauseSymbol, pauseMorphProgress);
+        } else {
+          pauseMorphProgress = 1;
+          activePts = posePauseSymbol;
+          symbolHoldProgress = Math.min(1, (elapsed - 5.65) / 1.15);
+        }
+
+        // Gentle breath expansion while holding the Sacred Pause symbol
+        const scaleBreath = 1 + Math.sin(symbolHoldProgress * Math.PI) * 0.035;
+
+        const screenPts = activePts.map(([nx, ny]) => [
+          cx + nx * figureScale * scaleBreath,
+          cy + ny * figureScale * scaleBreath,
+        ]);
+
+        lCtx.save();
+        lCtx.strokeStyle = 'rgba(27, 26, 24, 0.84)';
+        lCtx.lineWidth = 1.3;
+        lCtx.lineCap = 'round';
+        lCtx.lineJoin = 'round';
+
+        const visibleCount = Math.max(2, Math.floor(screenPts.length * drawFraction));
+
+        if (pauseMorphProgress === 0) {
+          lCtx.beginPath();
+          lCtx.moveTo(screenPts[0][0], screenPts[0][1]);
+          for (let i = 1; i < visibleCount; i++) {
+            lCtx.lineTo(screenPts[i][0], screenPts[i][1]);
+          }
+          lCtx.stroke();
+        } else {
+          // Draw left pause bar [0..99] and right pause bar [100..199] separately,
+          // dissolving the temporary bridge between index 99 and 100 so the pause sign is unconnected at the bottom
+          const splitIdx = 100;
+          lCtx.beginPath();
+          lCtx.moveTo(screenPts[0][0], screenPts[0][1]);
+          for (let i = 1; i < splitIdx; i++) {
+            lCtx.lineTo(screenPts[i][0], screenPts[i][1]);
+          }
+          lCtx.stroke();
+
+          lCtx.beginPath();
+          lCtx.moveTo(screenPts[splitIdx][0], screenPts[splitIdx][1]);
+          for (let i = splitIdx + 1; i < screenPts.length; i++) {
+            lCtx.lineTo(screenPts[i][0], screenPts[i][1]);
+          }
+          lCtx.stroke();
+
+          const bridgeAlpha = Math.max(0, 1 - pauseMorphProgress * 2.2) * 0.84;
+          if (bridgeAlpha > 0.01) {
+            lCtx.strokeStyle = `rgba(27, 26, 24, ${bridgeAlpha})`;
+            lCtx.beginPath();
+            lCtx.moveTo(screenPts[splitIdx - 1][0], screenPts[splitIdx - 1][1]);
+            lCtx.lineTo(screenPts[splitIdx][0], screenPts[splitIdx][1]);
+            lCtx.stroke();
+          }
+        }
+        lCtx.restore();
+
+        // After holding the Sacred Pause symbol, fade out loader and reveal the menu
+        if (elapsed >= 6.15 && !loaderOverlay.classList.contains('is-fading')) {
+          loaderOverlay.classList.add('is-fading');
+          appCanvas.classList.add('is-entered');
+        }
+
+        if (elapsed >= 7.05) {
+          introCompleted = true;
+          loaderOverlay.style.display = 'none';
+          return;
+        }
+
+        requestAnimationFrame(renderYogaIntro);
+      }
+
+      requestAnimationFrame(renderYogaIntro);
+
+      /* -------------------------------------------------------------------
+         1. INTERACTIVE WATERCOLOR / INK-IN-WATER CURSOR GLOW
+         - Pure white canvas (#FFFFFF) unless cursor enters viewport
+         - Warm golden yellow in top half, lagoon blue in bottom half
+         - Smooth blend across the middle 30% band (0.35 to 0.65 vh)
+         - Smoothly fades to 0 whenever any popup card is open
+      ------------------------------------------------------------------- */
+      const wcCanvas = document.getElementById('watercolor-canvas');
+      const wcCtx = wcCanvas.getContext('2d');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+
+      function resizeWatercolor() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        wcCanvas.width = width * dpr;
+        wcCanvas.height = height * dpr;
+        wcCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeWatercolor();
+      window.addEventListener('resize', resizeWatercolor);
+
+      const pointer = {
+        x: width * 0.5,
+        y: height * 0.5,
+        targetX: width * 0.5,
+        targetY: height * 0.5,
+        active: false,
+        alpha: 0,
+      };
+
+      let isPopupOpen = false;
+
+      window.addEventListener('pointermove', (e) => {
+        pointer.targetX = e.clientX;
+        pointer.targetY = e.clientY;
+        pointer.active = true;
+      });
+
+      document.addEventListener('mouseleave', () => {
+        pointer.active = false;
+      });
+
+      const YELLOW_COLOR = [235, 198, 92];
+      const BLUE_COLOR = [110, 174, 206];
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function smoothstep(edge0, edge1, x) {
+        const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      function renderWatercolor(time) {
+        wcCtx.clearRect(0, 0, width, height);
+
+        const desiredAlpha = pointer.active && !isPopupOpen ? 1 : 0;
+        pointer.alpha = lerp(pointer.alpha, desiredAlpha, 0.055);
+        pointer.x = lerp(pointer.x, pointer.targetX, 0.085);
+        pointer.y = lerp(pointer.y, pointer.targetY, 0.085);
+
+        if (pointer.alpha > 0.004) {
+          const yNorm = Math.max(0, Math.min(1, pointer.y / Math.max(1, height)));
+          const blend = smoothstep(0.35, 0.65, yNorm);
+
+          const r = Math.round(lerp(YELLOW_COLOR[0], BLUE_COLOR[0], blend));
+          const g = Math.round(lerp(YELLOW_COLOR[1], BLUE_COLOR[1], blend));
+          const b = Math.round(lerp(YELLOW_COLOR[2], BLUE_COLOR[2], blend));
+
+          const breathe = 1 + Math.sin(time * 0.0014) * 0.04;
+          const radius = Math.min(width, height) * 0.24 * breathe;
+
+          wcCtx.save();
+          wcCtx.globalCompositeOperation = 'multiply';
+
+          const grad = wcCtx.createRadialGradient(
+            pointer.x,
+            pointer.y,
+            0,
+            pointer.x,
+            pointer.y,
+            radius
+          );
+          grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${0.28 * pointer.alpha})`);
+          grad.addColorStop(0.42, `rgba(${r}, ${g}, ${b}, ${0.14 * pointer.alpha})`);
+          grad.addColorStop(0.75, `rgba(${r}, ${g}, ${b}, ${0.04 * pointer.alpha})`);
+          grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+          wcCtx.fillStyle = grad;
+          wcCtx.beginPath();
+          wcCtx.arc(pointer.x, pointer.y, radius, 0, Math.PI * 2);
+          wcCtx.fill();
+
+          const driftX = pointer.x + Math.cos(time * 0.0009) * 26;
+          const driftY = pointer.y + Math.sin(time * 0.0011) * 22;
+          const subRadius = radius * 0.85;
+
+          const subGrad = wcCtx.createRadialGradient(
+            driftX,
+            driftY,
+            0,
+            driftX,
+            driftY,
+            subRadius
+          );
+          subGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${0.12 * pointer.alpha})`);
+          subGrad.addColorStop(0.65, `rgba(${r}, ${g}, ${b}, ${0.03 * pointer.alpha})`);
+          subGrad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+          wcCtx.fillStyle = subGrad;
+          wcCtx.beginPath();
+          wcCtx.arc(driftX, driftY, subRadius, 0, Math.PI * 2);
+          wcCtx.fill();
+
+          wcCtx.restore();
+        }
+
+        requestAnimationFrame(renderWatercolor);
+      }
+
+      requestAnimationFrame(renderWatercolor);
+
+      /* -------------------------------------------------------------------
+         2. SHOWCASE SECTION CONTENT & PURE FULL FADE-IN ENGINE
+      ------------------------------------------------------------------- */
+      const menuList = document.getElementById('menu-list');
+      const menuButtons = Array.from(document.querySelectorAll('.menu-item'));
+      const showcaseStage = document.getElementById('showcase-stage');
+      const showcaseMount = document.getElementById('showcase-mount');
+      const brandResetBtn = document.getElementById('brand-reset-btn');
+
+      let activeSectionKey = null;
+
+      const SECTIONS = {
+        'next-up': {
+          image:
+            'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1800&q=85',
+          fallbackImage:
+            'https://placehold.co/1600x1100/18231C/F5F2EC?text=Nosara+2027',
+          alt: 'Lush Costa Rica beach palms and turquoise ocean at Playa Guiones',
+          renderContent: () => `
+            <div class="phase-scrim" style="background: linear-gradient(102deg, rgba(10, 12, 11, 0.86) 0%, rgba(10, 12, 11, 0.72) 56%, rgba(10, 12, 11, 0.34) 100%);"></div>
+            <div id="next-up-scroll" class="phase-content card-scroll overflow-y-auto px-7 sm:px-11 lg:px-14 text-ivory">
+              <!-- Opening Viewport Panel -->
+              <section class="min-h-full flex flex-col justify-between py-7 sm:py-11 lg:py-12">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-[11px] uppercase tracking-[0.22em] text-ochre">01 &mdash; Upcoming Gathering</span>
+                  <button
+                    type="button"
+                    data-close-card
+                    class="text-xs tracking-[0.14em] uppercase text-ivory/75 hover:text-ivory transition-colors cursor-pointer"
+                  >
+                    Close &times;
+                  </button>
+                </div>
+
+                <div class="max-w-lg my-6 space-y-6">
+                  <p class="font-serif text-[16px] sm:text-[18px] leading-[1.68] text-ivory/95">
+                    Wake to howler monkeys in the canopy, salt air drifting up from Playa Guiones, and unhurried morning practice in an open-air jungle shala. Nosara 2027 is an invitation to step out of urgency&mdash;blending grounding movement, nervous system rest, nourishing local meals, and spacious afternoons beneath the Costa Rican sun.
+                  </p>
+
+                  <dl class="space-y-4 pt-1">
+                    <div>
+                      <dt class="text-[12px] tracking-[0.06em] text-ochre">Location</dt>
+                      <dd class="font-display italic text-[17px] text-ivory">Nosara, Costa Rica</dd>
+                    </div>
+                    <div>
+                      <dt class="text-[12px] tracking-[0.06em] text-ochre">Dates</dt>
+                      <dd class="font-display italic text-[17px] text-ivory">November 2027</dd>
+                    </div>
+                    <div>
+                      <dt class="text-[12px] tracking-[0.06em] text-ochre">Availability</dt>
+                      <dd class="font-display italic text-[17px] text-ivory">3 of 16 spots reserved &middot; 13 remaining</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-ivory/15">
+                  <button
+                    type="button"
+                    data-scroll-target="nosara-deep-dive"
+                    class="font-display italic text-[15px] text-ochre hover:text-ivory transition-colors cursor-pointer"
+                  >
+                    Scroll for the space, daily rhythm &amp; investment &darr;
+                  </button>
+
+                  <button
+                    type="button"
+                    data-jump-section="join"
+                    class="editorial-link font-display italic text-[15px] text-ivory/85 hover:text-ochre transition-colors cursor-pointer"
+                  >
+                    Inquire to reserve &rarr;
+                  </button>
+                </div>
+              </section>
+
+              <!-- Deep-Dive Section Beneath Scroll -->
+              <section id="nosara-deep-dive" class="max-w-2xl pb-14 pt-6 space-y-11 border-t border-ivory/20">
+                <!-- 1. The Space We'll Call Home -->
+                <div class="space-y-3">
+                  <span class="text-[11px] uppercase tracking-[0.2em] text-ochre">The Space We&rsquo;ll Call Home</span>
+                  <h3 class="font-serif text-[22px] tracking-[0.02em] text-ivory">Nalu Nosara</h3>
+                  <p class="font-serif text-[15.5px] leading-[1.7] text-ivory/90">
+                    Tucked down a quiet, palm-lined path just steps from the surf break at Playa Guiones, Nalu Nosara is a boutique sanctuary of teak, raw concrete, and lush tropical gardens. Designed for stillness and indoor-outdoor living, each private bungalow opens onto shaded verandas, outdoor rain showers, and a serene saltwater lap pool framed by jungle canopy&mdash;with a dedicated open-air studio shala reserved exclusively for our group.
+                  </p>
+                </div>
+
+                <!-- 2. The Experience -->
+                <div class="space-y-4 pt-6 border-t border-ivory/15">
+                  <span class="text-[11px] uppercase tracking-[0.2em] text-ochre">The Experience</span>
+                  <h3 class="font-serif text-[22px] tracking-[0.02em] text-ivory">Daily Rhythm</h3>
+                  <dl class="space-y-3 font-serif text-[15px] leading-[1.62] text-ivory/90">
+                    <div class="grid grid-cols-1 sm:grid-cols-[125px_1fr] gap-1">
+                      <dt class="font-display italic text-ochre">7:30 am</dt>
+                      <dd>Quiet herbal tea, local fruit, and morning journal space before practice.</dd>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-[125px_1fr] gap-1">
+                      <dt class="font-display italic text-ochre">8:30 am</dt>
+                      <dd>Morning somatic vinyasa &amp; breathwork in the open-air jungle shala.</dd>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-[125px_1fr] gap-1">
+                      <dt class="font-display italic text-ochre">10:30 am</dt>
+                      <dd>Vibrant, chef-prepared Costa Rican brunch gathered around the long table.</dd>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-[125px_1fr] gap-1">
+                      <dt class="font-display italic text-ochre">Afternoon</dt>
+                      <dd>Unstructured hours to surf Playa Guiones, read poolside, nap, or book bodywork.</dd>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-[125px_1fr] gap-1">
+                      <dt class="font-display italic text-ochre">5:00 pm</dt>
+                      <dd>Sunset restorative yoga, yin inquiry, or guided stillness as the tide turns.</dd>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-[125px_1fr] gap-1">
+                      <dt class="font-display italic text-ochre">7:00 pm</dt>
+                      <dd>Candlelit family-style dinner followed by unhurried evening connection.</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <!-- 3. What's Included -->
+                <div class="space-y-3 pt-6 border-t border-ivory/15">
+                  <span class="text-[11px] uppercase tracking-[0.2em] text-ochre">What&rsquo;s Included</span>
+                  <ul class="space-y-2.5 font-serif text-[15px] leading-[1.62] text-ivory/90 list-disc pl-5 marker:text-ochre">
+                    <li>6 nights of luxury boutique accommodations at Nalu Nosara</li>
+                    <li>Twice-daily yoga, somatic movement, breathwork, and restorative practices led by Dani &amp; MJ</li>
+                    <li>Daily nourishing brunch, afternoon snacks, and family-style seasonal dinners</li>
+                    <li>Group round-trip ground transfers from Liberia International Airport (LIR)</li>
+                    <li>Full private access to the Nalu jungle shala, saltwater pool, and beach path</li>
+                    <li>One curated group sunset excursion and welcome ritual</li>
+                  </ul>
+                </div>
+
+                <!-- 4. The Investment -->
+                <div class="space-y-4 pt-6 border-t border-ivory/15">
+                  <div>
+                    <span class="text-[11px] uppercase tracking-[0.2em] text-ochre">The Investment</span>
+                    <p class="font-display italic text-[14.5px] text-ivory/75 mt-1">
+                      A $750 non-refundable deposit secures your place; flexible payment plans are available through autumn 2027.
+                    </p>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+                    <div class="border border-ivory/25 bg-black/25 p-4 space-y-1.5">
+                      <h4 class="font-serif text-[17px] text-ivory">Private Room</h4>
+                      <p class="font-display italic text-[18px] text-ochre">$3,850</p>
+                      <p class="font-serif text-[13.5px] leading-[1.55] text-ivory/80">
+                        Standalone king bungalow with private veranda, ensuite rain shower, and deep quiet.
+                      </p>
+                    </div>
+
+                    <div class="border border-ivory/25 bg-black/25 p-4 space-y-1.5">
+                      <h4 class="font-serif text-[17px] text-ivory">Shared Room</h4>
+                      <p class="font-display italic text-[18px] text-ochre">$2,950 <span class="text-[13px] text-ivory/65">/ guest</span></p>
+                      <p class="font-serif text-[13.5px] leading-[1.55] text-ivory/80">
+                        Two twin beds in a spacious garden suite—ideal for friends or solo travelers paired thoughtfully.
+                      </p>
+                    </div>
+
+                    <div class="border border-ivory/25 bg-black/25 p-4 space-y-1.5">
+                      <h4 class="font-serif text-[17px] text-ivory">Bunk Room</h4>
+                      <p class="font-display italic text-[18px] text-ochre">$2,450 <span class="text-[13px] text-ivory/65">/ guest</span></p>
+                      <p class="font-serif text-[13.5px] leading-[1.55] text-ivory/80">
+                        Custom-crafted architectural teak bunks (4 guests max) with personal reading lights and ensuite bath.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-ivory/15 flex items-center justify-between">
+                  <button
+                    type="button"
+                    data-jump-section="join"
+                    class="editorial-link font-display italic text-[17px] text-ivory hover:text-ochre transition-colors cursor-pointer"
+                  >
+                    Reserve your room for Nosara 2027 &rarr;
+                  </button>
+                </div>
+              </section>
+            </div>
+          `,
+        },
+
+        teachers: {
+          image:
+            'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85',
+          fallbackImage:
+            'https://placehold.co/1600x1100/18231C/F5F2EC?text=Our+Teachers',
+          alt: 'Golden Costa Rica coastline and gentle Pacific surf',
+          renderContent: () => `
+            <div class="phase-scrim" style="background: linear-gradient(100deg, rgba(10, 12, 11, 0.88) 0%, rgba(10, 12, 11, 0.74) 58%, rgba(10, 12, 11, 0.34) 100%);"></div>
+            <div class="phase-content card-scroll overflow-y-auto flex flex-col justify-between p-7 sm:p-11 lg:p-14 text-ivory">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-ochre">02 &mdash; Your Guides</span>
+                <button
+                  type="button"
+                  data-close-card
+                  class="text-xs tracking-[0.14em] uppercase text-ivory/75 hover:text-ivory transition-colors cursor-pointer"
+                >
+                  Close &times;
+                </button>
+              </div>
+
+              <div class="my-6 space-y-7 max-w-2xl">
+                <!-- Shared Opening Paragraph About Dani & MJ Together -->
+                <div class="space-y-2 pb-5 border-b border-ivory/20">
+                  <h2 class="font-serif text-[20px] sm:text-[22px] tracking-[0.02em] text-ivory">Dani &amp; MJ</h2>
+                  <p class="font-serif text-[15.5px] leading-[1.68] text-ivory/92">
+                    Friends and co-teachers for over a decade, Dani and MJ founded Sacred Pause out of a shared longing for retreats that feel less like a rigid itinerary and more like a deep exhale. Together, they balance dynamic, somatic movement with unhurried stillness&mdash;holding grounded, warm-hearted spaces where you can reconnect to your own natural pace.
+                  </p>
+                </div>
+
+                <!-- Morgan Phelan -->
+                <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
+                  <img
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80"
+                    onerror="this.src='https://placehold.co/240x280/23221F/F5F2EC?text=Morgan'"
+                    alt="Morgan Phelan"
+                    class="w-24 h-28 sm:w-28 sm:h-32 object-cover border border-ivory/35 shrink-0"
+                  />
+                  <div class="text-left space-y-1.5">
+                    <h3 class="font-serif text-[19px] tracking-[0.03em] text-ivory">Morgan Phelan (MJ)</h3>
+                    <p class="font-display italic text-[13px] text-ochre">Somatic Vinyasa &amp; Breathwork</p>
+                    <p class="font-serif text-[14.5px] leading-[1.64] text-ivory/90 pt-1">
+                      Morgan weaves slow, intelligent vinyasa with subtle breathwork and nervous-system awareness. Her classes invite students out of performance and back into felt sensation&mdash;creating space for quiet clarity, unhurried strength, and deep physical release.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Dani Perry -->
+                <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
+                  <img
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
+                    onerror="this.src='https://placehold.co/240x280/23221F/F5F2EC?text=Dani'"
+                    alt="Dani Perry"
+                    class="w-24 h-28 sm:w-28 sm:h-32 object-cover border border-ivory/35 shrink-0"
+                  />
+                  <div class="text-left space-y-1.5">
+                    <h3 class="font-serif text-[19px] tracking-[0.03em] text-ivory">Dani Perry</h3>
+                    <p class="font-display italic text-[13px] text-ochre">Restorative &amp; Contemplative Practice</p>
+                    <p class="font-serif text-[14.5px] leading-[1.64] text-ivory/90 pt-1">
+                      Dani guides restorative stillness, yin inquiry, and evening reflection rooted in warmth and accessibility. With an eye for small rituals and genuine community, she holds space where every guest feels welcomed just as they arrive.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-[12px] font-display italic text-ivory/75">
+                Co-leading Sacred Pause gatherings across Costa Rica since 2025.
+              </div>
+            </div>
+          `,
+        },
+
+        past: {
+          image:
+            'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1800&q=85',
+          fallbackImage:
+            'https://placehold.co/1600x1100/18231C/F5F2EC?text=Past+Retreats',
+          alt: 'Sunlit waves along a tranquil Costa Rica cove',
+          renderContent: () => `
+            <div class="phase-scrim" style="background: linear-gradient(100deg, rgba(10, 12, 11, 0.88) 0%, rgba(10, 12, 11, 0.72) 56%, rgba(10, 12, 11, 0.30) 100%);"></div>
+            <div class="phase-content flex flex-col justify-between p-7 sm:p-11 lg:p-14 text-ivory overflow-hidden">
+              <div class="flex items-center justify-between gap-4 shrink-0">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-ochre">03 &mdash; Reflections &amp; Archive</span>
+                <button
+                  type="button"
+                  data-close-card
+                  class="text-xs tracking-[0.14em] uppercase text-ivory/75 hover:text-ivory transition-colors cursor-pointer"
+                >
+                  Close &times;
+                </button>
+              </div>
+
+              <!-- Vertical Left Timeline + Scroll-Driven Guest Quotes -->
+              <div class="relative flex-1 my-5 grid grid-cols-1 sm:grid-cols-[155px_1fr] gap-6 sm:gap-8 overflow-hidden">
+                <!-- Left Vertical Timeline -->
+                <aside class="flex sm:flex-col justify-between sm:justify-center gap-4 sm:gap-8 border-b sm:border-b-0 sm:border-l border-ivory/25 pb-3 sm:pb-0 sm:pl-5 shrink-0">
+                  <button type="button" data-timeline-year="2025" class="timeline-node text-left transition-opacity cursor-pointer opacity-100">
+                    <span class="block font-serif text-[16px] text-ivory">2025</span>
+                    <span class="block font-display italic text-[13px] text-ochre">Las Catalinas</span>
+                  </button>
+
+                  <button type="button" data-timeline-year="2026" class="timeline-node text-left transition-opacity cursor-pointer opacity-45 hover:opacity-80">
+                    <span class="block font-serif text-[16px] text-ivory">2026</span>
+                    <span class="block font-display italic text-[13px] text-ochre">Nosara</span>
+                  </button>
+
+                  <button type="button" data-jump-section="next-up" class="timeline-node text-left transition-opacity cursor-pointer opacity-45 hover:opacity-100">
+                    <span class="block font-serif text-[16px] text-ivory">2027 &rarr;</span>
+                    <span class="block font-display italic text-[13px] text-ochre">Now Booking</span>
+                  </button>
+                </aside>
+
+                <!-- Scrollable Quotes Column (Auto-advances timeline 2025 -> 2026 -> 2027) -->
+                <div id="past-quotes-scroll" class="card-scroll overflow-y-auto pr-2 space-y-10 py-2">
+                  <!-- 2025 Block -->
+                  <div data-year-block="2025" class="space-y-6">
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-ochre/90">Las Catalinas &middot; 2025</p>
+
+                    <blockquote class="cloud-quote-item text-left max-w-md space-y-1">
+                      <p class="font-serif text-[16px] leading-[1.6] text-ivory quote-balanced">
+                        &ldquo;The best week of my year&mdash;hands down. I left feeling lighter than I have in a decade.&rdquo;
+                      </p>
+                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Hannah M.</footer>
+                    </blockquote>
+
+                    <blockquote class="cloud-quote-item text-left max-w-md space-y-1">
+                      <p class="font-serif text-[16px] leading-[1.6] text-ivory quote-balanced">
+                        &ldquo;Every morning felt unhurried and deeply intentional. Morgan and Dani create pure magic.&rdquo;
+                      </p>
+                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Claire T.</footer>
+                    </blockquote>
+
+                    <blockquote class="cloud-quote-item text-left max-w-md space-y-1">
+                      <p class="font-serif text-[16px] leading-[1.6] text-ivory quote-balanced">
+                        &ldquo;A rare balance of thoughtful movement, ocean air, and genuine rest without any pressure.&rdquo;
+                      </p>
+                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Elena R.</footer>
+                    </blockquote>
+                  </div>
+
+                  <!-- 2026 Block -->
+                  <div data-year-block="2026" class="space-y-6 pt-4 border-t border-ivory/15">
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-ochre/90">Nosara &middot; 2026</p>
+
+                    <blockquote class="cloud-quote-item text-left max-w-md space-y-1">
+                      <p class="font-serif text-[16px] leading-[1.6] text-ivory quote-balanced">
+                        &ldquo;Practicing in the jungle canopy while listening to the Pacific changed how I carry stillness home.&rdquo;
+                      </p>
+                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Sophie K.</footer>
+                    </blockquote>
+
+                    <blockquote class="cloud-quote-item text-left max-w-md space-y-1">
+                      <p class="font-serif text-[16px] leading-[1.6] text-ivory quote-balanced">
+                        &ldquo;Strangers on day one, lifelong friends by day seven. Every detail felt quiet and effortless.&rdquo;
+                      </p>
+                      <footer class="font-display italic text-[13px] text-ivory/70">&mdash; Maya L.</footer>
+                    </blockquote>
+                  </div>
+
+                  <!-- 2027 Stopper CTA -->
+                  <div data-year-block="2027" class="pt-6 pb-8 border-t border-ivory/15">
+                    <p class="font-display italic text-[15px] text-ivory/85 mb-2">
+                      Continuing the rhythm in Nosara next November.
+                    </p>
+                    <button
+                      type="button"
+                      data-jump-section="next-up"
+                      class="editorial-link font-serif text-[15px] text-ochre hover:text-ivory transition-colors cursor-pointer"
+                    >
+                      Explore 2027 Retreat Details &rarr;
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-[12px] font-display italic text-ivory/65 shrink-0">
+                Scroll gently through guest reflections.
+              </div>
+            </div>
+          `,
+        },
+
+        join: {
+          image:
+            'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1800&q=85',
+          fallbackImage:
+            'https://placehold.co/1600x1100/18231C/F5F2EC?text=Join+Us',
+          alt: 'Warm sunset light over a quiet Costa Rica beach',
+          renderContent: () => `
+            <div class="phase-scrim" style="background: linear-gradient(102deg, rgba(10, 12, 11, 0.86) 0%, rgba(10, 12, 11, 0.68) 50%, rgba(10, 12, 11, 0.24) 100%);"></div>
+            <div class="phase-content card-scroll overflow-y-auto flex flex-col justify-between p-7 sm:p-11 lg:p-14 text-ivory">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-[11px] uppercase tracking-[0.22em] text-ochre">04 &mdash; Correspondence</span>
+                <button
+                  type="button"
+                  data-close-card
+                  class="text-xs tracking-[0.14em] uppercase text-ivory/75 hover:text-ivory transition-colors cursor-pointer"
+                >
+                  Close &times;
+                </button>
+              </div>
+
+              <div class="max-w-md my-6 space-y-7">
+                <p class="font-serif text-[17px] sm:text-[18px] leading-[1.68] text-ivory/95">
+                  Whether you are ready to hold a room for Nosara 2027 or simply wish to ask about daily rhythms, travel, and room pairings, write to us directly.
+                </p>
+
+                <dl class="space-y-5">
+                  <div>
+                    <dt class="text-[12px] tracking-[0.06em] text-ochre">Direct Inquiry</dt>
+                    <dd class="mt-0.5 flex items-center gap-3">
+                      <a
+                        href="mailto:hello@sacredpauseretreats.com"
+                        class="editorial-link font-display italic text-[18px] text-ivory hover:text-ochre transition-colors"
+                      >
+                        hello@sacredpauseretreats.com
+                      </a>
+                      <button
+                        type="button"
+                        id="copy-email-btn"
+                        class="text-[11px] uppercase tracking-[0.14em] text-ivory/65 hover:text-ivory border border-ivory/25 px-2.5 py-1 transition-colors cursor-pointer"
+                      >
+                        Copy
+                      </button>
+                    </dd>
+                  </div>
+
+                  <div>
+                    <dt class="text-[12px] tracking-[0.06em] text-ochre">Follow Along</dt>
+                    <dd class="mt-0.5">
+                      <a
+                        href="https://www.instagram.com/sacred_pause_retreats/?hl=en"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="editorial-link font-display italic text-[18px] text-ivory hover:text-ochre transition-colors"
+                      >
+                        @sacred_pause_retreats
+                      </a>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="text-[12px] font-display italic text-ivory/70">
+                Intimate groups of 16 guests &middot; Nosara, Costa Rica.
+              </div>
+            </div>
+          `,
+        },
+      };
+
+      function closeShowcase() {
+        activeSectionKey = null;
+        isPopupOpen = false;
+        menuList.classList.remove('has-selection');
+        menuButtons.forEach((btn) => btn.classList.remove('is-active'));
+        showcaseStage.classList.add('pointer-events-none');
+        showcaseMount.innerHTML = '';
+      }
+
+      function openShowcase(key) {
+        if (activeSectionKey === key) {
+          closeShowcase();
+          return;
+        }
+
+        const section = SECTIONS[key];
+        if (!section) return;
+
+        activeSectionKey = key;
+        isPopupOpen = true;
+        menuList.classList.add('has-selection');
+        menuButtons.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.section === key);
+        });
+
+        showcaseStage.classList.remove('pointer-events-none');
+        showcaseMount.innerHTML = `
+          <article class="showcase-frame" aria-live="polite">
+            <img
+              src="${section.image}"
+              onerror="this.src='${section.fallbackImage}'"
+              alt="${section.alt}"
+              class="phase-image"
+            />
+            ${section.renderContent()}
+          </article>
+        `;
+
+        const frame = showcaseMount.querySelector('.showcase-frame');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (frame) frame.classList.add('is-revealed');
+          });
+        });
+
+        // Wire internal card buttons
+        const closeBtn = showcaseMount.querySelector('[data-close-card]');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', closeShowcase);
+        }
+
+        showcaseMount.querySelectorAll('[data-jump-section]').forEach((jumpBtn) => {
+          jumpBtn.addEventListener('click', () => {
+            openShowcase(jumpBtn.dataset.jumpSection);
+          });
+        });
+
+        // Smooth inner-card scroll button inside Next Up
+        showcaseMount.querySelectorAll('[data-scroll-target]').forEach((scrollBtn) => {
+          scrollBtn.addEventListener('click', () => {
+            const container = showcaseMount.querySelector('.card-scroll');
+            const target = showcaseMount.querySelector(`#${scrollBtn.dataset.scrollTarget}`);
+            if (container && target) {
+              container.scrollTo({
+                top: target.offsetTop - 16,
+                behavior: 'smooth',
+              });
+            }
+          });
+        });
+
+        // Wire Copy Email button in Join Us
+        const copyBtn = showcaseMount.querySelector('#copy-email-btn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'hello@sacredpauseretreats.com';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            copyBtn.textContent = 'Copied';
+            setTimeout(() => {
+              copyBtn.textContent = 'Copy';
+            }, 2000);
+          });
+        }
+
+        // Wire Scroll-Driven Vertical Timeline in Past Retreats
+        const quotesScroll = showcaseMount.querySelector('#past-quotes-scroll');
+        if (quotesScroll) {
+          const yearNodes = showcaseMount.querySelectorAll('[data-timeline-year]');
+          const block2026 = showcaseMount.querySelector('[data-year-block="2026"]');
+          const block2027 = showcaseMount.querySelector('[data-year-block="2027"]');
+
+          function updateTimelineHighlight() {
+            const scrollTop = quotesScroll.scrollTop;
+            const maxScroll = quotesScroll.scrollHeight - quotesScroll.clientHeight;
+            let activeYear = '2025';
+
+            if (maxScroll > 0 && scrollTop >= maxScroll - 24) {
+              activeYear = '2027';
+            } else if (block2026 && scrollTop >= block2026.offsetTop - 90) {
+              activeYear = '2026';
+            }
+
+            yearNodes.forEach((node) => {
+              const isMatch = node.dataset.timelineYear === activeYear;
+              node.classList.toggle('opacity-100', isMatch);
+              node.classList.toggle('opacity-45', !isMatch);
+            });
+
+            const ctaNode = showcaseMount.querySelector('[data-jump-section="next-up"]');
+            if (ctaNode) {
+              const is2027 = activeYear === '2027';
+              ctaNode.classList.toggle('opacity-100', is2027);
+              ctaNode.classList.toggle('opacity-45', !is2027);
+            }
+          }
+
+          quotesScroll.addEventListener('scroll', updateTimelineHighlight, { passive: true });
+
+          yearNodes.forEach((node) => {
+            node.addEventListener('click', () => {
+              const targetYear = node.dataset.timelineYear;
+              const targetBlock = showcaseMount.querySelector(`[data-year-block="${targetYear}"]`);
+              if (targetBlock) {
+                quotesScroll.scrollTo({
+                  top: targetBlock.offsetTop - 12,
+                  behavior: 'smooth',
+                });
+              }
+            });
+          });
+        }
+      }
+
+      menuButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openShowcase(btn.dataset.section);
+        });
+      });
+
+      brandResetBtn.addEventListener('click', closeShowcase);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activeSectionKey) {
+          closeShowcase();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
