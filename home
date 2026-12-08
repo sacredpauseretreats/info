@@ -903,11 +903,11 @@
                     </div>
                     <div>
                       <dt class="text-[12px] tracking-[0.06em] text-ochre">Dates</dt>
-                      <dd class="font-display italic text-[17px] text-ivory">November 2027</dd>
+                      <dd class="font-display italic text-[17px] text-ivory">October 31 - November 6th 2027</dd>
                     </div>
                     <div>
                       <dt class="text-[12px] tracking-[0.06em] text-ochre">Availability</dt>
-                      <dd class="font-display italic text-[17px] text-ivory">3 of 16 spots reserved &middot; 13 remaining</dd>
+                      <dd class="font-display italic text-[17px] text-ivory">1 of 16 spots reserved &middot; 15 remaining</dd>
                     </div>
                   </dl>
                 </div>
@@ -1062,23 +1062,23 @@
                 <div class="space-y-2 pb-5 border-b border-ivory/20">
                   <h2 class="font-serif text-[20px] sm:text-[22px] tracking-[0.02em] text-ivory">Dani &amp; MJ</h2>
                   <p class="font-serif text-[15.5px] leading-[1.68] text-ivory/92">
-                    Friends and co-teachers for over a decade, Dani and MJ founded Sacred Pause out of a shared longing for retreats that feel less like a rigid itinerary and more like a deep exhale. Together, they balance dynamic, somatic movement with unhurried stillness&mdash;holding grounded, warm-hearted spaces where you can reconnect to your own natural pace.
+                    With 18 years of combined teaching experience, MJ and Dani bring a dynamic, heart-centered approach to their offerings. Having managed a yoga studio together, their bond extends beyond the mat - rooted in mutual respect, growth, and community.
                   </p>
                 </div>
 
-                <!-- Morgan Phelan -->
+                <!-- MJ Phelan -->
                 <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
                   <img
                     src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80"
                     onerror="this.src='https://placehold.co/240x280/23221F/F5F2EC?text=Morgan'"
-                    alt="Morgan Phelan"
+                    alt="MJ Phelan"
                     class="w-24 h-28 sm:w-28 sm:h-32 object-cover border border-ivory/35 shrink-0"
                   />
                   <div class="text-left space-y-1.5">
-                    <h3 class="font-serif text-[19px] tracking-[0.03em] text-ivory">Morgan Phelan (MJ)</h3>
-                    <p class="font-display italic text-[13px] text-ochre">Somatic Vinyasa &amp; Breathwork</p>
+                    <h3 class="font-serif text-[19px] tracking-[0.03em] text-ivory">MJ Phelan (MJ)</h3>
+                    <p class="font-display italic text-[13px] text-ochre">Restorative</p>
                     <p class="font-serif text-[14.5px] leading-[1.64] text-ivory/90 pt-1">
-                      Morgan weaves slow, intelligent vinyasa with subtle breathwork and nervous-system awareness. Her classes invite students out of performance and back into felt sensation&mdash;creating space for quiet clarity, unhurried strength, and deep physical release.
+                      MJ, a 500-hour certified teacher, has dedicated over 20 years to yoga, weaving together her studies in trauma-informed yoga therapy, pranayama, meditation, yin, and restorative practices. Having spent the past several years traveling the country to teach, she brings a depth of experience and a grounded, soulful presence to each class. Her offerings cultivate mindfulness, presence, and deep healing through breath, stillness, and intentionality.
                     </p>
                   </div>
                 </div>
@@ -1093,9 +1093,9 @@
                   />
                   <div class="text-left space-y-1.5">
                     <h3 class="font-serif text-[19px] tracking-[0.03em] text-ivory">Dani Perry</h3>
-                    <p class="font-display italic text-[13px] text-ochre">Restorative &amp; Contemplative Practice</p>
+                    <p class="font-display italic text-[13px] text-ochre">Vinyasa</p>
                     <p class="font-serif text-[14.5px] leading-[1.64] text-ivory/90 pt-1">
-                      Dani guides restorative stillness, yin inquiry, and evening reflection rooted in warmth and accessibility. With an eye for small rituals and genuine community, she holds space where every guest feels welcomed just as they arrive.
+                      Dani has practiced for 15 years and taught for 10, earning her certifications through CorePower Yoga. Named one of Jackson’s Best Yoga Teachers for three years, her classes blend creative sequencing and empowerment, helping students reach their fullest potential.
                     </p>
                   </div>
                 </div>
