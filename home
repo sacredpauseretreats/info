@@ -871,7 +871,7 @@
       const SECTIONS = {
         'next-up': {
           image:
-            'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1800&q=85',
+            'images/Heading.png',
           fallbackImage:
             'https://placehold.co/1600x1100/18231C/F5F2EC?text=Nosara+2027',
           alt: 'Lush Costa Rica beach palms and turquoise ocean at Playa Guiones',
@@ -1068,7 +1068,7 @@
                 <!-- MJ Phelan -->
                 <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
                   <img
-                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80"
+                    src="images/MJ.JPG"
                     onerror="this.src='https://placehold.co/240x280/23221F/F5F2EC?text=Morgan'"
                     alt="MJ Phelan"
                     class="w-24 h-28 sm:w-28 sm:h-32 object-cover border border-ivory/35 shrink-0"
@@ -1109,7 +1109,7 @@
 
         past: {
           image:
-            'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1800&q=85',
+            'images/Reviews.jpg',
           fallbackImage:
             'https://placehold.co/1600x1100/18231C/F5F2EC?text=Past+Retreats',
           alt: 'Sunlit waves along a tranquil Costa Rica cove',
@@ -1244,7 +1244,7 @@ If you’re looking for a week to dedicate to yourself this is it!&rdquo;
 
         join: {
           image:
-            'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1800&q=85',
+            'images/ContactUs.jpg',
           fallbackImage:
             'https://placehold.co/1600x1100/18231C/F5F2EC?text=Join+Us',
           alt: 'Warm sunset light over a quiet Costa Rica beach',
