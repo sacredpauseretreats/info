@@ -1388,7 +1388,7 @@ If you’re looking for a week to dedicate to yourself this is it!&rdquo;
         if (copyBtn) {
           copyBtn.addEventListener('click', () => {
             const tempInput = document.createElement('input');
-            tempInput.value = 'hello@sacredpauseretreats.com';
+            tempInput.value = 'sacredpauseretreats@gmail.com';
             document.body.appendChild(tempInput);
             tempInput.select();
             document.execCommand('copy');
