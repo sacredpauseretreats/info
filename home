@@ -1068,7 +1068,7 @@
                 <!-- MJ Phelan -->
                 <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
                   <img
-                    src="images/MJ.JPG"
+                    src="https://raw.githubusercontent.com/sacredpauseretreats/info/main/images/MJ.JPG"
                     onerror="this.src='https://placehold.co/240x280/23221F/F5F2EC?text=Morgan'"
                     alt="MJ Phelan"
                     class="w-24 h-28 sm:w-28 sm:h-32 object-cover border border-ivory/35 shrink-0"
@@ -1109,7 +1109,7 @@
 
         past: {
           image:
-            'images/Reviews.jpg',
+            'https://raw.githubusercontent.com/sacredpauseretreats/info/main/images/Reviews.jpg',
           fallbackImage:
             'https://placehold.co/1600x1100/18231C/F5F2EC?text=Past+Retreats',
           alt: 'Sunlit waves along a tranquil Costa Rica cove',
@@ -1244,7 +1244,7 @@ If you’re looking for a week to dedicate to yourself this is it!&rdquo;
 
         join: {
           image:
-            'images/ContactUs.jpg',
+            'https://raw.githubusercontent.com/sacredpauseretreats/info/main/images/ContactUs.jpg',
           fallbackImage:
             'https://placehold.co/1600x1100/18231C/F5F2EC?text=Join+Us',
           alt: 'Warm sunset light over a quiet Costa Rica beach',
