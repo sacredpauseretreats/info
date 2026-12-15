@@ -871,7 +871,7 @@
       const SECTIONS = {
         'next-up': {
           image:
-            'images/Heading.png',
+            'https://raw.githubusercontent.com/sacredpauseretreats/info/main/images/Heading.png',
           fallbackImage:
             'https://placehold.co/1600x1100/18231C/F5F2EC?text=Nosara+2027',
           alt: 'Lush Costa Rica beach palms and turquoise ocean at Playa Guiones',
