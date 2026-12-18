@@ -1085,13 +1085,14 @@
                   </div>
                 </div>
 
-                <!-- Dani Perry -->
+<!-- Dani Perry -->
 <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
-<img
-  src="https://raw.githubusercontent.com/sacredpauseretreats/info/main/images/dani.png"
-  alt="Dani Perry"
-  style="width: 160px; height: 182px; object-fit: cover; display: block; position: relative; z-index: 9999;"
-/>
+  <img
+    src="https://raw.githubusercontent.com/sacredpauseretreats/info/main/images/dani.png"
+    onerror="this.src='https://placehold.co/240x280/23221F/F5F2EC?text=Dani'"
+    alt="Dani Perry"
+    class="w-24 h-28 sm:w-28 sm:h-32 object-cover border border-ivory/35 shrink-0"
+  />
   <div class="text-left space-y-1.5">
     <h3 class="font-serif text-[19px] tracking-[0.03em] text-ivory">Dani Perry</h3>
     <p class="font-display italic text-[13px] text-ochre">Vinyasa</p>
