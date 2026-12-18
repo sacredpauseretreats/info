@@ -1088,7 +1088,7 @@
                 <!-- Dani Perry -->
                 <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
                   <img
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
+                    src="https://raw.githubusercontent.com/sacredpauseretreats/info/main/images/Dani"
                     onerror="this.src='https://placehold.co/240x280/23221F/F5F2EC?text=Dani'"
                     alt="Dani Perry"
                     class="w-24 h-28 sm:w-28 sm:h-32 object-cover border border-ivory/35 shrink-0"
